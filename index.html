@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marmoraria Pro - Orçamentos</title>
+  <title>Marmoraria - Orçamentos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @media print {
@@ -20,24 +20,23 @@
         <h1 id="headerNomeMarmoraria" class="font-bold text-lg leading-tight">Marmoraria</h1>
         <p class="text-xs text-slate-400">Orçamentos, Retalhos e Tabela</p>
       </div>
-      <button onclick="abrirModalNovoOrcamento()" class="bg-amber-500 text-slate-950 font-bold px-3 py-2 rounded-lg text-sm">
+      <button type="button" onclick="abrirModalNovoOrcamento()" class="bg-amber-500 text-slate-950 font-bold px-3 py-2 rounded-lg text-sm">
         + Novo Orçamento
       </button>
     </div>
 
     <nav class="bg-slate-800 border-t border-slate-700">
       <div class="max-w-4xl mx-auto px-2 flex overflow-x-auto text-sm">
-        <button onclick="mudarAba('orcamentos')" id="tab-orcamentos" class="px-4 py-3 font-medium border-b-2 border-amber-500 text-amber-400 whitespace-nowrap">Orçamentos</button>
-        <button onclick="mudarAba('retalhos')" id="tab-retalhos" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Retalhos</button>
-        <button onclick="mudarAba('tabela')" id="tab-tabela" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Tabela de Preços</button>
-        <button onclick="mudarAba('config')" id="tab-config" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Dados da Empresa</button>
+        <button type="button" onclick="mudarAba('orcamentos')" id="tab-orcamentos" class="px-4 py-3 font-medium border-b-2 border-amber-500 text-amber-400 whitespace-nowrap">Orçamentos</button>
+        <button type="button" onclick="mudarAba('retalhos')" id="tab-retalhos" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Retalhos</button>
+        <button type="button" onclick="mudarAba('tabela')" id="tab-tabela" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Tabela de Preços</button>
+        <button type="button" onclick="mudarAba('config')" id="tab-config" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Dados da Empresa</button>
       </div>
     </nav>
   </header>
 
   <main class="max-w-4xl mx-auto px-4 py-6">
 
-    <!-- ORÇAMENTOS -->
     <section id="sec-orcamentos" class="space-y-4 no-print">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-xl font-bold text-slate-900">Orçamentos</h2>
@@ -52,7 +51,6 @@
       <div id="listaOrcamentos" class="grid gap-3"></div>
     </section>
 
-    <!-- RETALHOS -->
     <section id="sec-retalhos" class="hidden space-y-5 no-print">
       <h2 class="text-xl font-bold text-slate-900">Estoque de Retalhos</h2>
 
@@ -62,7 +60,7 @@
           <select id="buscaRetalhoPedra" onchange="filtrarRetalhos()" class="bg-white border border-amber-300 rounded-lg px-3 py-2 text-sm"></select>
           <input type="number" id="buscaRetalhoComp" oninput="filtrarRetalhos()" placeholder="Comprimento (cm)" class="bg-white border border-amber-300 rounded-lg px-3 py-2 text-sm" />
           <input type="number" id="buscaRetalhoLarg" oninput="filtrarRetalhos()" placeholder="Largura (cm)" class="bg-white border border-amber-300 rounded-lg px-3 py-2 text-sm" />
-          <button onclick="limparBuscaRetalho()" class="bg-amber-200 text-amber-950 font-semibold rounded-lg px-3 py-2 text-sm">Limpar</button>
+          <button type="button" onclick="limparBuscaRetalho()" class="bg-amber-200 text-amber-950 font-semibold rounded-lg px-3 py-2 text-sm">Limpar</button>
         </div>
       </div>
 
@@ -72,14 +70,13 @@
           <select id="novoRetalhoPedra" class="border border-slate-300 rounded-lg px-3 py-2 text-sm"></select>
           <input type="number" id="novoRetalhoComp" placeholder="Comprimento (cm)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           <input type="number" id="novoRetalhoLarg" placeholder="Largura (cm)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <button onclick="adicionarRetalho()" class="bg-slate-900 text-white font-semibold rounded-lg px-4 py-2 text-sm">Salvar Retalho</button>
+          <button type="button" onclick="adicionarRetalho()" class="bg-slate-900 text-white font-semibold rounded-lg px-4 py-2 text-sm">Salvar Retalho</button>
         </div>
       </div>
 
       <div id="listaRetalhos" class="grid sm:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- TABELA DE PREÇOS -->
     <section id="sec-tabela" class="hidden space-y-5 no-print">
       <h2 class="text-xl font-bold text-slate-900">Tabela de Preços</h2>
 
@@ -88,7 +85,7 @@
         <div class="flex flex-col sm:flex-row gap-2">
           <input type="text" id="novaPedraNome" placeholder="Nome da pedra" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           <input type="number" id="novaPedraPreco" placeholder="R$/m²" class="sm:w-36 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
-          <button onclick="adicionarPedra()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm">Adicionar</button>
+          <button type="button" onclick="adicionarPedra()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm">Adicionar</button>
         </div>
         <div id="listaPedras" class="divide-y divide-slate-100"></div>
       </div>
@@ -112,7 +109,6 @@
       </div>
     </section>
 
-    <!-- CONFIGURAÇÕES -->
     <section id="sec-config" class="hidden no-print">
       <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
         <h2 class="text-xl font-bold text-slate-900">Dados da Marmoraria</h2>
@@ -130,17 +126,16 @@
             <input type="text" id="cfgObs" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
           </div>
         </div>
-        <button onclick="salvarConfig()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold">Salvar Dados</button>
+        <button type="button" onclick="salvarConfig()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold">Salvar Dados</button>
       </div>
     </section>
 
-    <!-- PROPOSTA DO CLIENTE -->
     <section id="sec-cliente" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-slate-200 max-w-3xl mx-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200 no-print">
-        <button onclick="mudarAba('orcamentos')" class="text-slate-700 font-semibold text-sm">← Voltar</button>
+        <button type="button" onclick="mudarAba('orcamentos')" class="text-slate-700 font-semibold text-sm">← Voltar</button>
         <div class="flex gap-2">
-          <button onclick="window.print()" class="bg-slate-800 text-white px-3 py-2 rounded-lg text-sm">Salvar PDF</button>
-          <button id="btnEnviarZapCliente" class="bg-emerald-600 text-white px-3 py-2 rounded-lg text-sm font-bold">Enviar no WhatsApp</button>
+          <button type="button" onclick="window.print()" class="bg-slate-800 text-white px-3 py-2 rounded-lg text-sm">Salvar PDF</button>
+          <button type="button" id="btnEnviarZapCliente" class="bg-emerald-600 text-white px-3 py-2 rounded-lg text-sm font-bold">Enviar no WhatsApp</button>
         </div>
       </div>
       <div id="conteudoPropostaCliente"></div>
@@ -148,12 +143,11 @@
 
   </main>
 
-  <!-- MODAL ORÇAMENTO -->
   <div id="modalOrcamento" class="fixed inset-0 bg-slate-900/70 hidden z-40 overflow-y-auto p-3 no-print">
     <div class="bg-white rounded-2xl max-w-2xl mx-auto p-5 shadow-2xl space-y-4 my-4">
       <div class="flex items-center justify-between border-b pb-3">
         <h3 class="text-lg font-bold text-slate-900" id="tituloModalOrc">Novo Orçamento</h3>
-        <button onclick="fecharModalOrcamento()" class="text-slate-500 font-bold text-lg px-2">✕</button>
+        <button type="button" onclick="fecharModalOrcamento()" class="text-slate-500 font-bold text-lg px-2">✕</button>
       </div>
 
       <div class="grid sm:grid-cols-3 gap-3">
@@ -205,7 +199,7 @@
             <input type="checkbox" id="pecaBorda" />
             Meia-esquadria / Borda no comprimento
           </label>
-          <button onclick="adicionarPecaTemporaria()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-bold">
+          <button type="button" onclick="adicionarPecaTemporaria()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-bold">
             + Incluir Peça
           </button>
         </div>
@@ -229,8 +223,8 @@
       </div>
 
       <div class="flex justify-end gap-2">
-        <button onclick="fecharModalOrcamento()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm">Cancelar</button>
-        <button onclick="salvarOrcamento()" class="bg-amber-500 text-slate-950 font-bold px-5 py-2 rounded-lg text-sm">Salvar Orçamento</button>
+        <button type="button" onclick="fecharModalOrcamento()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm">Cancelar</button>
+        <button type="button" onclick="salvarOrcamento()" class="bg-amber-500 text-slate-950 font-bold px-5 py-2 rounded-lg text-sm">Salvar Orçamento</button>
       </div>
     </div>
   </div>
@@ -238,7 +232,7 @@
   <script>
     const dadosPadrao = {
       config: {
-        nome: "Sued Marmoraria",
+        nome: "Marmoraria",
         whatsapp: "",
         obs: "Validade do orçamento: 10 dias. Prazo de entrega a combinar."
       },
@@ -254,12 +248,23 @@
       retalhos: []
     };
 
-    let db = JSON.parse(localStorage.getItem("marmoraria_db")) || dadosPadrao;
+    let db = JSON.parse(JSON.stringify(dadosPadrao));
+    try {
+      const salvo = JSON.parse(localStorage.getItem("marmoraria_db"));
+      if (salvo && salvo.pedras && salvo.config) {
+        db = salvo;
+      }
+    } catch (e) {
+      db = JSON.parse(JSON.stringify(dadosPadrao));
+    }
+
     let pecasTemp = [];
     let orcamentoEditandoId = null;
 
     function salvarDB() {
-      localStorage.setItem("marmoraria_db", JSON.stringify(db));
+      try {
+        localStorage.setItem("marmoraria_db", JSON.stringify(db));
+      } catch (e) {}
     }
 
     function formatarMoeda(valor) {
@@ -337,7 +342,7 @@
             <span class="font-medium">${p.nome}</span>
             <span class="ml-2 text-sm text-emerald-700 font-bold">${formatarMoeda(p.precoM2)}/m²</span>
           </div>
-          <button onclick="removerPedra(${p.id})" class="text-red-600 text-xs font-semibold">Excluir</button>
+          <button type="button" onclick="removerPedra(${p.id})" class="text-red-600 text-xs font-semibold">Excluir</button>
         </div>
       `).join("");
     }
@@ -388,4 +393,217 @@
         return true;
       });
 
-    
+      const container = document.getElementById("listaRetalhos");
+      if (filtrados.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500">Nenhum retalho encontrado.</p>`;
+        return;
+      }
+      container.innerHTML = filtrados.map(r => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase text-amber-600">${r.pedraNome}</span>
+            <p class="text-lg font-bold">${r.comp} cm × ${r.larg} cm</p>
+          </div>
+          <button type="button" onclick="removerRetalho(${r.id})" class="text-red-600 text-xs font-bold">Baixar</button>
+        </div>
+      `).join("");
+    }
+
+    function abrirModalNovoOrcamento(orc = null) {
+      orcamentoEditandoId = orc ? orc.id : null;
+      document.getElementById("tituloModalOrc").innerText = orc ? "Editar Orçamento" : "Novo Orçamento";
+      document.getElementById("orcCliente").value = orc ? orc.cliente : "";
+      document.getElementById("orcTelefone").value = orc ? orc.telefone : "";
+      document.getElementById("orcStatus").value = orc ? orc.status : "Orçamento";
+      document.getElementById("orcFrete").value = orc ? orc.frete : 0;
+      document.getElementById("orcDesconto").value = orc ? orc.desconto : 0;
+      pecasTemp = orc ? JSON.parse(JSON.stringify(orc.pecas)) : [];
+      renderizarPecasModal();
+      document.getElementById("modalOrcamento").classList.remove("hidden");
+    }
+
+    function fecharModalOrcamento() {
+      document.getElementById("modalOrcamento").classList.add("hidden");
+    }
+
+    function adicionarPecaTemporaria() {
+      const desc = document.getElementById("pecaDesc").value.trim() || "Peça sob medida";
+      const pedraId = parseInt(document.getElementById("pecaPedra").value);
+      const comp = parseFloat(document.getElementById("pecaComp").value);
+      const larg = parseFloat(document.getElementById("pecaLarg").value);
+      const saia = parseFloat(document.getElementById("pecaSaia").value) || 0;
+      const recortes = parseInt(document.getElementById("pecaRecortes").value) || 0;
+      const temBorda = document.getElementById("pecaBorda").checked;
+
+      if (!comp || !larg) return alert("Informe comprimento e largura.");
+      const pedra = db.pedras.find(p => p.id === pedraId);
+      const m2 = (comp / 100) * (larg / 100);
+      const subtotal = (m2 * (pedra ? pedra.precoM2 : 0)) + ((saia / 100) * db.acabamentos.linear) + (recortes * db.acabamentos.recorte) + (temBorda ? (comp / 100) * db.acabamentos.borda : 0);
+
+      pecasTemp.push({ desc, pedraNome: pedra ? pedra.nome : "Pedra", comp, larg, m2: m2.toFixed(2), saia, recortes, temBorda, subtotal });
+      document.getElementById("pecaDesc").value = "";
+      document.getElementById("pecaComp").value = "";
+      document.getElementById("pecaLarg").value = "";
+      document.getElementById("pecaSaia").value = "0";
+      document.getElementById("pecaRecortes").value = "0";
+      document.getElementById("pecaBorda").checked = false;
+      renderizarPecasModal();
+    }
+
+    function removerPecaTemp(idx) {
+      pecasTemp.splice(idx, 1);
+      renderizarPecasModal();
+    }
+
+    function renderizarPecasModal() {
+      const el = document.getElementById("listaPecasModal");
+      el.innerHTML = pecasTemp.length === 0
+        ? `<p class="text-xs text-slate-400 text-center py-2">Nenhuma peça adicionada.</p>`
+        : pecasTemp.map((p, idx) => `
+          <div class="bg-slate-50 border border-slate-200 rounded-lg p-2.5 flex items-center justify-between text-sm">
+            <div>
+              <p class="font-bold">${p.desc} (${p.pedraNome})</p>
+              <p class="text-xs text-slate-500">${p.comp}×${p.larg}cm (${p.m2}m²)</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold">${formatarMoeda(p.subtotal)}</span>
+              <button type="button" onclick="removerPecaTemp(${idx})" class="text-red-600 text-xs">Remover</button>
+            </div>
+          </div>
+        `).join("");
+      atualizarTotalModal();
+    }
+
+    function atualizarTotalModal() {
+      const soma = pecasTemp.reduce((acc, p) => acc + p.subtotal, 0);
+      const frete = parseFloat(document.getElementById("orcFrete").value) || 0;
+      const desconto = parseFloat(document.getElementById("orcDesconto").value) || 0;
+      const total = Math.max(0, soma + frete - desconto);
+      document.getElementById("modalTotalGeral").innerText = formatarMoeda(total);
+      return total;
+    }
+
+    function salvarOrcamento() {
+      const cliente = document.getElementById("orcCliente").value.trim();
+      if (!cliente) return alert("Informe o nome do cliente.");
+      if (pecasTemp.length === 0) return alert("Adicione pelo menos uma peça.");
+
+      const obj = {
+        id: orcamentoEditandoId || Date.now(),
+        data: new Date().toLocaleDateString("pt-BR"),
+        cliente,
+        telefone: document.getElementById("orcTelefone").value.trim(),
+        status: document.getElementById("orcStatus").value,
+        frete: parseFloat(document.getElementById("orcFrete").value) || 0,
+        desconto: parseFloat(document.getElementById("orcDesconto").value) || 0,
+        pecas: pecasTemp,
+        total: atualizarTotalModal()
+      };
+
+      if (orcamentoEditandoId) {
+        const idx = db.orcamentos.findIndex(o => o.id === orcamentoEditandoId);
+        db.orcamentos[idx] = obj;
+      } else {
+        db.orcamentos.unshift(obj);
+      }
+
+      salvarDB();
+      fecharModalOrcamento();
+      renderizarOrcamentos();
+    }
+
+    function excluirOrcamento(id) {
+      if (!confirm("Excluir este orçamento?")) return;
+      db.orcamentos = db.orcamentos.filter(o => o.id !== id);
+      salvarDB();
+      renderizarOrcamentos();
+    }
+
+    function editarOrcamentoPorId(id) {
+      const encontrado = db.orcamentos.find(o => o.id === id);
+      if (encontrado) abrirModalNovoOrcamento(encontrado);
+    }
+
+    function renderizarOrcamentos() {
+      const filtro = document.getElementById("filtroStatus").value;
+      const lista = db.orcamentos.filter(o => filtro === "Todos" || o.status === filtro);
+      const container = document.getElementById("listaOrcamentos");
+
+      if (lista.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-dashed border-slate-300 rounded-xl p-6 text-center text-sm text-slate-500">Toque em "+ Novo Orçamento" para começar.</div>`;
+        return;
+      }
+
+      container.innerHTML = lista.map(o => `
+        <div class="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="font-bold text-slate-900">${o.cliente}</span>
+            <span class="ml-2 text-xs bg-slate-200 px-2 py-0.5 rounded-full">${o.status}</span>
+            <p class="text-xs text-slate-500">${o.data} • ${o.pecas.length} peça(s)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-bold text-base mr-2">${formatarMoeda(o.total)}</span>
+            <button type="button" onclick="verComoCliente(${o.id})" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">Proposta / Zap</button>
+            <button type="button" onclick="editarOrcamentoPorId(${o.id})" class="bg-slate-100 text-slate-800 px-3 py-1.5 rounded-lg text-xs">Editar</button>
+            <button type="button" onclick="excluirOrcamento(${o.id})" class="text-red-600 px-2 py-1.5 text-xs">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function verComoCliente(id) {
+      const o = db.orcamentos.find(item => item.id === id);
+      if (!o) return;
+      ["orcamentos", "retalhos", "tabela", "config"].forEach(sec => document.getElementById("sec-" + sec).classList.add("hidden"));
+      document.getElementById("sec-cliente").classList.remove("hidden");
+
+      document.getElementById("conteudoPropostaCliente").innerHTML = `
+        <div class="border-b pb-4 mb-4 flex justify-between items-start">
+          <div>
+            <h2 class="text-xl font-bold">${db.config.nome}</h2>
+            <p class="text-xs text-slate-500">Data: ${o.data}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-slate-400">Cliente</p>
+            <p class="font-bold">${o.cliente}</p>
+          </div>
+        </div>
+        <div class="space-y-2 mb-4">
+          ${o.pecas.map(p => `
+            <div class="p-3 bg-slate-50 rounded-lg border flex justify-between items-center">
+              <div>
+                <p class="font-bold text-sm">${p.desc} - ${p.pedraNome}</p>
+                <p class="text-xs text-slate-500">${p.comp}×${p.larg}cm (${p.m2}m²) ${p.saia > 0 ? `| Saia ${p.saia}cm` : ""} ${p.recortes > 0 ? `| ${p.recortes} recorte(s)` : ""}</p>
+              </div>
+              <span class="font-bold text-sm">${formatarMoeda(p.subtotal)}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="bg-slate-900 text-white rounded-xl p-4 space-y-1">
+          ${o.frete > 0 ? `<div class="flex justify-between text-xs"><span>Frete/Instalação</span><span>${formatarMoeda(o.frete)}</span></div>` : ""}
+          ${o.desconto > 0 ? `<div class="flex justify-between text-xs text-emerald-400"><span>Desconto</span><span>- ${formatarMoeda(o.desconto)}</span></div>` : ""}
+          <div class="flex justify-between items-center pt-2 border-t border-slate-700">
+            <span class="font-semibold">TOTAL</span>
+            <span class="text-xl font-bold text-amber-400">${formatarMoeda(o.total)}</span>
+          </div>
+        </div>
+        <p class="text-xs text-slate-500 mt-4">${db.config.obs}</p>
+      `;
+
+      document.getElementById("btnEnviarZapCliente").onclick = () => {
+        let texto = `*ORÇAMENTO - ${db.config.nome.toUpperCase()}*\nCliente: *${o.cliente}*\n\n`;
+        o.pecas.forEach((p, i) => {
+          texto += `*${i + 1}. ${p.desc}* (${p.pedraNome})\nMedidas: ${p.comp}x${p.larg}cm - *${formatarMoeda(p.subtotal)}*\n`;
+        });
+        if (o.frete > 0) texto += `\nFrete/Instalação: ${formatarMoeda(o.frete)}`;
+        if (o.desconto > 0) texto += `\nDesconto: -${formatarMoeda(o.desconto)}`;
+        texto += `\n\n*TOTAL: ${formatarMoeda(o.total)}*\n_${db.config.obs}_`;
+        const fone = o.telefone.replace(/\D/g, "");
+        window.open(fone ? `https://wa.me/55${fone}?text=${encodeURIComponent(texto)}` : `https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank");
+      };
+    }
+
+    init();
+  </script>
+</body>
+</html>
