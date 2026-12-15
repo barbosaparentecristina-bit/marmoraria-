@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marmoraria Pro - Orçamentos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @media print {
+      .no-print { display: none !important; }
+      body { background: white !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans pb-20">
+
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 no-print">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div>
+        <h1 id="headerNomeMarmoraria" class="font-bold text-lg leading-tight">Marmoraria</h1>
+        <p class="text-xs text-slate-400">Orçamentos, Retalhos e Tabela</p>
+      </div>
+      <button onclick="abrirModalNovoOrcamento()" class="bg-amber-500 text-slate-950 font-bold px-3 py-2 rounded-lg text-sm">
+        + Novo Orçamento
+      </button>
+    </div>
+
+    <nav class="bg-slate-800 border-t border-slate-700">
+      <div class="max-w-4xl mx-auto px-2 flex overflow-x-auto text-sm">
+        <button onclick="mudarAba('orcamentos')" id="tab-orcamentos" class="px-4 py-3 font-medium border-b-2 border-amber-500 text-amber-400 whitespace-nowrap">Orçamentos</button>
+        <button onclick="mudarAba('retalhos')" id="tab-retalhos" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Retalhos</button>
+        <button onclick="mudarAba('tabela')" id="tab-tabela" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Tabela de Preços</button>
+        <button onclick="mudarAba('config')" id="tab-config" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 whitespace-nowrap">Dados da Empresa</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-6">
+
+    <!-- ORÇAMENTOS -->
+    <section id="sec-orcamentos" class="space-y-4 no-print">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-xl font-bold text-slate-900">Orçamentos</h2>
+        <select id="filtroStatus" onchange="renderizarOrcamentos()" class="bg-white border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <option value="Todos">Todos</option>
+          <option value="Orçamento">Orçamento</option>
+          <option value="Aprovado">Aprovado</option>
+          <option value="Em Produção">Em Produção</option>
+          <option value="Entregue">Entregue</option>
+        </select>
+      </div>
+      <div id="listaOrcamentos" class="grid gap-3"></div>
+    </section>
+
+    <!-- RETALHOS -->
+    <section id="sec-retalhos" class="hidden space-y-5 no-print">
+      <h2 class="text-xl font-bold text-slate-900">Estoque de Retalhos</h2>
+
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+        <h3 class="font-bold text-amber-900 text-sm">Cabe em algum retalho?</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <select id="buscaRetalhoPedra" onchange="filtrarRetalhos()" class="bg-white border border-amber-300 rounded-lg px-3 py-2 text-sm"></select>
+          <input type="number" id="buscaRetalhoComp" oninput="filtrarRetalhos()" placeholder="Comprimento (cm)" class="bg-white border border-amber-300 rounded-lg px-3 py-2 text-sm" />
+          <input type="number" id="buscaRetalhoLarg" oninput="filtrarRetalhos()" placeholder="Largura (cm)" class="bg-white border border-amber-300 rounded-lg px-3 py-2 text-sm" />
+          <button onclick="limparBuscaRetalho()" class="bg-amber-200 text-amber-950 font-semibold rounded-lg px-3 py-2 text-sm">Limpar</button>
+        </div>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+        <h3 class="font-semibold text-sm text-slate-800">Guardar novo retalho</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <select id="novoRetalhoPedra" class="border border-slate-300 rounded-lg px-3 py-2 text-sm"></select>
+          <input type="number" id="novoRetalhoComp" placeholder="Comprimento (cm)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input type="number" id="novoRetalhoLarg" placeholder="Largura (cm)" class="border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <button onclick="adicionarRetalho()" class="bg-slate-900 text-white font-semibold rounded-lg px-4 py-2 text-sm">Salvar Retalho</button>
+        </div>
+      </div>
+
+      <div id="listaRetalhos" class="grid sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- TABELA DE PREÇOS -->
+    <section id="sec-tabela" class="hidden space-y-5 no-print">
+      <h2 class="text-xl font-bold text-slate-900">Tabela de Preços</h2>
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+        <h3 class="font-bold text-slate-800 text-sm">Pedras (Valor por m²)</h3>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="text" id="novaPedraNome" placeholder="Nome da pedra" class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <input type="number" id="novaPedraPreco" placeholder="R$/m²" class="sm:w-36 border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          <button onclick="adicionarPedra()" class="bg-amber-500 text-slate-950 font-bold px-4 py-2 rounded-lg text-sm">Adicionar</button>
+        </div>
+        <div id="listaPedras" class="divide-y divide-slate-100"></div>
+      </div>
+
+      <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+        <h3 class="font-bold text-slate-800 text-sm">Acabamentos e Recortes</h3>
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Saia / Frontão (R$/metro)</label>
+            <input type="number" id="precoAcabamentoLinear" onchange="salvarAcabamentos()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Recorte Cuba/Cooktop (R$)</label>
+            <input type="number" id="precoRecorteCuba" onchange="salvarAcabamentos()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-500 mb-1">Meia-Esquadria / Borda (R$/m)</label>
+            <input type="number" id="precoBorda" onchange="salvarAcabamentos()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section id="sec-config" class="hidden no-print">
+      <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Dados da Marmoraria</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">Nome da Marmoraria</label>
+            <input type="text" id="cfgNome" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-600 mb-1">WhatsApp (com DDD)</label>
+            <input type="text" id="cfgWhatsapp" placeholder="85999999999" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-slate-600 mb-1">Observação padrão no orçamento</label>
+            <input type="text" id="cfgObs" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+        </div>
+        <button onclick="salvarConfig()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-semibold">Salvar Dados</button>
+      </div>
+    </section>
+
+    <!-- PROPOSTA DO CLIENTE -->
+    <section id="sec-cliente" class="hidden bg-white p-6 rounded-2xl shadow-lg border border-slate-200 max-w-3xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-200 no-print">
+        <button onclick="mudarAba('orcamentos')" class="text-slate-700 font-semibold text-sm">← Voltar</button>
+        <div class="flex gap-2">
+          <button onclick="window.print()" class="bg-slate-800 text-white px-3 py-2 rounded-lg text-sm">Salvar PDF</button>
+          <button id="btnEnviarZapCliente" class="bg-emerald-600 text-white px-3 py-2 rounded-lg text-sm font-bold">Enviar no WhatsApp</button>
+        </div>
+      </div>
+      <div id="conteudoPropostaCliente"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL ORÇAMENTO -->
+  <div id="modalOrcamento" class="fixed inset-0 bg-slate-900/70 hidden z-40 overflow-y-auto p-3 no-print">
+    <div class="bg-white rounded-2xl max-w-2xl mx-auto p-5 shadow-2xl space-y-4 my-4">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg font-bold text-slate-900" id="tituloModalOrc">Novo Orçamento</h3>
+        <button onclick="fecharModalOrcamento()" class="text-slate-500 font-bold text-lg px-2">✕</button>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-3">
+        <div>
+          <label class="block text-xs text-slate-600 mb-1">Nome do Cliente *</label>
+          <input type="text" id="orcCliente" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-600 mb-1">WhatsApp do Cliente</label>
+          <input type="text" id="orcTelefone" placeholder="85988887777" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-600 mb-1">Status</label>
+          <select id="orcStatus" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <option value="Orçamento">Orçamento</option>
+            <option value="Aprovado">Aprovado</option>
+            <option value="Em Produção">Em Produção</option>
+            <option value="Entregue">Entregue</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-3">
+        <h4 class="font-bold text-xs uppercase text-slate-600">Adicionar Peça</h4>
+        <div class="grid sm:grid-cols-2 gap-2">
+          <input type="text" id="pecaDesc" placeholder="Ex: Bancada Cozinha" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          <select id="pecaPedra" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div>
+            <label class="block text-[11px] text-slate-500">Comprimento (cm)</label>
+            <input type="number" id="pecaComp" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500">Largura (cm)</label>
+            <input type="number" id="pecaLarg" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500">Saia/Frontão (cm)</label>
+            <input type="number" id="pecaSaia" value="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500">Recortes Cuba</label>
+            <input type="number" id="pecaRecortes" value="0" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="flex items-center gap-2 text-xs text-slate-700">
+            <input type="checkbox" id="pecaBorda" />
+            Meia-esquadria / Borda no comprimento
+          </label>
+          <button onclick="adicionarPecaTemporaria()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-bold">
+            + Incluir Peça
+          </button>
+        </div>
+      </div>
+
+      <div id="listaPecasModal" class="space-y-2 max-h-48 overflow-y-auto"></div>
+
+      <div class="grid sm:grid-cols-3 gap-3 pt-2 border-t">
+        <div>
+          <label class="block text-xs text-slate-600 mb-1">Instalação / Frete (R$)</label>
+          <input type="number" id="orcFrete" value="0" oninput="atualizarTotalModal()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-600 mb-1">Desconto (R$)</label>
+          <input type="number" id="orcDesconto" value="0" oninput="atualizarTotalModal()" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2 flex flex-col justify-center items-end">
+          <span class="text-xs text-amber-800">Total Geral</span>
+          <span id="modalTotalGeral" class="text-xl font-bold text-slate-900">R$ 0,00</span>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="fecharModalOrcamento()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm">Cancelar</button>
+        <button onclick="salvarOrcamento()" class="bg-amber-500 text-slate-950 font-bold px-5 py-2 rounded-lg text-sm">Salvar Orçamento</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dadosPadrao = {
+      config: {
+        nome: "Sued Marmoraria",
+        whatsapp: "",
+        obs: "Validade do orçamento: 10 dias. Prazo de entrega a combinar."
+      },
+      pedras: [
+        { id: 1, nome: "Granito Verde Ubatuba", precoM2: 380 },
+        { id: 2, nome: "Granito Preto São Gabriel", precoM2: 590 },
+        { id: 3, nome: "Granito Branco Itaúnas", precoM2: 520 },
+        { id: 4, nome: "Quartzo Branco Prime", precoM2: 890 },
+        { id: 5, nome: "Mármore Travertino", precoM2: 650 }
+      ],
+      acabamentos: { linear: 65, recorte: 90, borda: 55 },
+      orcamentos: [],
+      retalhos: []
+    };
+
+    let db = JSON.parse(localStorage.getItem("marmoraria_db")) || dadosPadrao;
+    let pecasTemp = [];
+    let orcamentoEditandoId = null;
+
+    function salvarDB() {
+      localStorage.setItem("marmoraria_db", JSON.stringify(db));
+    }
+
+    function formatarMoeda(valor) {
+      return Number(valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function mudarAba(aba) {
+      ["orcamentos", "retalhos", "tabela", "config"].forEach(id => {
+        document.getElementById("sec-" + id).classList.add("hidden");
+        const btn = document.getElementById("tab-" + id);
+        btn.classList.remove("border-amber-500", "text-amber-400");
+        btn.classList.add("border-transparent", "text-slate-300");
+      });
+      document.getElementById("sec-cliente").classList.add("hidden");
+      document.getElementById("sec-" + aba).classList.remove("hidden");
+      const ativo = document.getElementById("tab-" + aba);
+      ativo.classList.add("border-amber-500", "text-amber-400");
+      ativo.classList.remove("border-transparent", "text-slate-300");
+    }
+
+    function init() {
+      document.getElementById("headerNomeMarmoraria").innerText = db.config.nome;
+      document.getElementById("cfgNome").value = db.config.nome;
+      document.getElementById("cfgWhatsapp").value = db.config.whatsapp;
+      document.getElementById("cfgObs").value = db.config.obs;
+      document.getElementById("precoAcabamentoLinear").value = db.acabamentos.linear;
+      document.getElementById("precoRecorteCuba").value = db.acabamentos.recorte;
+      document.getElementById("precoBorda").value = db.acabamentos.borda;
+      renderizarSelectsPedras();
+      renderizarPedras();
+      renderizarOrcamentos();
+      filtrarRetalhos();
+    }
+
+    function renderizarSelectsPedras() {
+      ["pecaPedra", "novoRetalhoPedra", "buscaRetalhoPedra"].forEach(selId => {
+        const el = document.getElementById(selId);
+        const primeira = selId === "buscaRetalhoPedra" ? '<option value="">Qualquer pedra</option>' : "";
+        el.innerHTML = primeira + db.pedras.map(p => `<option value="${p.id}">${p.nome} (${formatarMoeda(p.precoM2)}/m²)</option>`).join("");
+      });
+    }
+
+    function salvarConfig() {
+      db.config.nome = document.getElementById("cfgNome").value || "Marmoraria";
+      db.config.whatsapp = document.getElementById("cfgWhatsapp").value;
+      db.config.obs = document.getElementById("cfgObs").value;
+      salvarDB();
+      document.getElementById("headerNomeMarmoraria").innerText = db.config.nome;
+      alert("Dados salvos!");
+    }
+
+    function adicionarPedra() {
+      const nome = document.getElementById("novaPedraNome").value.trim();
+      const precoM2 = parseFloat(document.getElementById("novaPedraPreco").value);
+      if (!nome || isNaN(precoM2)) return alert("Preencha o nome e o preço.");
+      db.pedras.push({ id: Date.now(), nome, precoM2 });
+      salvarDB();
+      document.getElementById("novaPedraNome").value = "";
+      document.getElementById("novaPedraPreco").value = "";
+      renderizarPedras();
+      renderizarSelectsPedras();
+    }
+
+    function removerPedra(id) {
+      db.pedras = db.pedras.filter(p => p.id !== id);
+      salvarDB();
+      renderizarPedras();
+      renderizarSelectsPedras();
+    }
+
+    function renderizarPedras() {
+      document.getElementById("listaPedras").innerHTML = db.pedras.map(p => `
+        <div class="py-2.5 flex items-center justify-between">
+          <div>
+            <span class="font-medium">${p.nome}</span>
+            <span class="ml-2 text-sm text-emerald-700 font-bold">${formatarMoeda(p.precoM2)}/m²</span>
+          </div>
+          <button onclick="removerPedra(${p.id})" class="text-red-600 text-xs font-semibold">Excluir</button>
+        </div>
+      `).join("");
+    }
+
+    function salvarAcabamentos() {
+      db.acabamentos.linear = parseFloat(document.getElementById("precoAcabamentoLinear").value) || 0;
+      db.acabamentos.recorte = parseFloat(document.getElementById("precoRecorteCuba").value) || 0;
+      db.acabamentos.borda = parseFloat(document.getElementById("precoBorda").value) || 0;
+      salvarDB();
+    }
+
+    function adicionarRetalho() {
+      const pedraId = parseInt(document.getElementById("novoRetalhoPedra").value);
+      const comp = parseFloat(document.getElementById("novoRetalhoComp").value);
+      const larg = parseFloat(document.getElementById("novoRetalhoLarg").value);
+      if (!pedraId || !comp || !larg) return alert("Preencha todos os campos do retalho.");
+      const pedra = db.pedras.find(p => p.id === pedraId);
+      db.retalhos.unshift({ id: Date.now(), pedraId, pedraNome: pedra ? pedra.nome : "Pedra", comp, larg });
+      salvarDB();
+      document.getElementById("novoRetalhoComp").value = "";
+      document.getElementById("novoRetalhoLarg").value = "";
+      filtrarRetalhos();
+    }
+
+    function removerRetalho(id) {
+      db.retalhos = db.retalhos.filter(r => r.id !== id);
+      salvarDB();
+      filtrarRetalhos();
+    }
+
+    function limparBuscaRetalho() {
+      document.getElementById("buscaRetalhoPedra").value = "";
+      document.getElementById("buscaRetalhoComp").value = "";
+      document.getElementById("buscaRetalhoLarg").value = "";
+      filtrarRetalhos();
+    }
+
+    function filtrarRetalhos() {
+      const pedraId = document.getElementById("buscaRetalhoPedra").value;
+      const reqComp = parseFloat(document.getElementById("buscaRetalhoComp").value) || 0;
+      const reqLarg = parseFloat(document.getElementById("buscaRetalhoLarg").value) || 0;
+
+      const filtrados = db.retalhos.filter(r => {
+        if (pedraId && r.pedraId != pedraId) return false;
+        if (reqComp && reqLarg) {
+          return (r.comp >= reqComp && r.larg >= reqLarg) || (r.comp >= reqLarg && r.larg >= reqComp);
+        }
+        return true;
+      });
+
+    
